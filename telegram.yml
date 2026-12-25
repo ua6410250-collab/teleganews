@@ -1,1 +1,20 @@
+name: Post to Telegram
 
+on:
+  workflow_dispatch:   # ручной запуск
+  # schedule:
+  #   - cron: '0 6,18 * * *'   # потом можно добавить
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send message
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -d chat_id="${CHANNEL_ID}" \
+            -d parse_mode="HTML" \
+            -d text="Тестовое сообщение"
